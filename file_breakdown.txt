@@ -1,0 +1,41 @@
+Modified Files Breakdown by Type:
+========================================
+
+Python Files (.py): Modified files containing imports, classes, functions
+TypeScript Files (.ts, .tsx): Modified UI components and utilities
+JavaScript Files (.js, .jsx): Modified React components and Jira integration
+Markdown Files (.md): Modified documentation
+YAML Files (.yaml, .yml): Modified Kubernetes configs and CI/CD
+JSON Files (.json): Modified package manifests
+HTML Files (.html): Modified email templates and UI pages
+Shell Scripts (.sh): Modified cleanup and deployment scripts
+ReStructuredText (.rst): Modified client library documentation
+TOML Files (.toml): Modified Python project configurations
+Lock Files (.lock): Modified dependency lock files
+Dockerfiles: Modified container build configurations
+
+Key Replacements Examples:
+========================================
+
+1. Module/Package Names:
+   optscale_client → intruceptfinops_client
+   optscale_exceptions → intruceptfinops_exceptions
+   optscale_types → intruceptfinops_types
+   optscale_data → intruceptfinops_data
+
+2. Role Constants:
+   optscale_manager → intruceptfinops_manager
+   optscale_engineer → intruceptfinops_engineer
+   optscale_member → intruceptfinops_member
+
+3. Tag Constants:
+   OPTSCALE_TRACKING_TAG → INTRUCEPTFINOPS_TRACKING_TAG
+   optscale_tracking_id → intruceptfinops_tracking_id
+
+4. Documentation:
+   OptScale → IntruceptFinOps
+   optscale.com → intruceptfinops.com (where applicable)
+
+5. Comments and Descriptions:
+   "OptScale Config Client" → "IntruceptFinOps Config Client"
+   "OptScale Auth Client" → "IntruceptFinOps Auth Client"

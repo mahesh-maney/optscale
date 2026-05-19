@@ -1,0 +1,209 @@
+# IntruceptFinOps Development Environment Configuration
+# Apply with: ./intruceptfinops-deploy.sh -overlay dev-environment.yml
+
+# Target: 2-5 cloud accounts, 1K-5K resources, 5-10 concurrent users
+# Hardware: 8 CPU cores, 16 GB RAM, 150 GB storage
+
+# =============================================================================
+# SERVICE REPLICAS - Minimal for development
+# =============================================================================
+rest_api:
+  replicaCount: 1
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "1Gi"
+      cpu: "500m"
+
+auth:
+  replicaCount: 1
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "250m"
+
+ngui:
+  replicaCount: 1
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "250m"
+
+# Resource discovery workers
+resource_discovery:
+  replicaCount: 1  # Reduced from default 2
+  resources:
+    limits:
+      memory: "512Mi"  # Reduced from 1024Mi
+
+# Background workers
+risp_worker:
+  replicaCount: 1
+
+herald_engine:
+  replicaCount: 1  # Reduced from 2
+
+metroculusworker:
+  replicaCount: 1
+
+# =============================================================================
+# RESOURCE DISCOVERY SETTINGS - Less frequent for dev
+# =============================================================================
+resource_discovery_settings:
+  discover_size: 5000  # Reduced batch size
+  writing_timeout: 60
+  observe_timeout: 3600  # 1 hour (reduced from 2 hours)
+
+# =============================================================================
+# METRIC COLLECTION SCHEDULES - Less frequent to reduce load
+# =============================================================================
+# Override default 5-minute schedules to 15 minutes
+resource_discovery_schedule: "*/15 * * * *"  # Every 15 minutes
+resource_observer_schedule: "*/15 * * * *"   # Every 15 minutes
+resource_violations_schedule: "*/15 * * * *" # Every 15 minutes
+power_schedule_schedule: "*/15 * * * *"      # Every 15 minutes
+
+# Reduce metric collection frequency
+metroculusscheduler_schedule: "0 */1 * * *"  # Every hour (instead of 30 min)
+trapper_scheduler_schedule: "0 */2 * * *"    # Every 2 hours
+
+# =============================================================================
+# DATA RETENTION - Short retention for dev
+# =============================================================================
+cleaninfluxdb:
+  days_to_store: 7  # 7 days (reduced from 90)
+  schedule: "@daily"
+
+cleanmongodb:
+  chunk_size: 1000
+  rows_limit: 20000
+  schedule: "0 */6 * * *"  # Every 6 hours
+
+# Thanos retention
+thanos_compactor:
+  retentionResolutionRaw: "7d"   # 7 days raw data
+  retentionResolution5m: "30d"   # 30 days 5-min aggregates
+  retentionResolution1h: "60d"   # 60 days 1-hour aggregates
+
+# =============================================================================
+# DATABASE CONFIGURATIONS - Minimal resources
+# =============================================================================
+mariadb:
+  primary:
+    resources:
+      requests:
+        memory: "512Mi"
+        cpu: "250m"
+      limits:
+        memory: "2Gi"
+        cpu: "1000m"
+  ha: false  # No high availability in dev
+
+mongo:
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "2Gi"
+      cpu: "1000m"
+  cache_size: 0.5  # 512 MB cache
+
+clickhouse:
+  resources:
+    requests:
+      memory: "1Gi"
+      cpu: "500m"
+    limits:
+      memory: "4Gi"
+      cpu: "2000m"
+  max_connections: 1024
+  max_concurrent_queries: 50
+
+influxdb:
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "2Gi"
+      cpu: "1000m"
+
+redis:
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "250m"
+
+rabbitmq:
+  resources:
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+# =============================================================================
+# DATABASE CONNECTION POOLS - Reduced for dev
+# =============================================================================
+db_params:
+  rest_api:
+    pool_size: 50
+    max_overflow: 10
+  auth:
+    pool_size: 10
+    max_overflow: 5
+  katara:
+    pool_size: 50
+    max_overflow: 10
+  herald:
+    pool_size: 10
+    max_overflow: 5
+
+# =============================================================================
+# AUTHENTICATION & SESSION
+# =============================================================================
+auth:
+  token_expiration: 168  # 7 days
+  invite_expiration_days: 14  # 14 days (reduced from 30)
+
+# =============================================================================
+# OBSERVABILITY - Minimal for dev
+# =============================================================================
+thanos_receive:
+  tsdbRetention: "2h"  # 2 hours local retention
+  resources:
+    limits:
+      memory: "2Gi"
+      cpu: "1000m"
+
+# =============================================================================
+# NOTES
+# =============================================================================
+# Cost Optimization for Dev:
+# - Single replicas for all services
+# - Reduced resource limits
+# - Less frequent metric collection (15 min vs 5 min)
+# - Short data retention (7 days vs 90 days)
+# - No high availability
+# - Smaller database caches and connection pools
+#
+# Expected Resource Usage:
+# - CPU: ~4-6 cores under normal load
+# - Memory: ~10-14 GB
+# - Storage: ~50-100 GB
+#
+# Performance Characteristics:
+# - Suitable for 2-5 cloud accounts
+# - Up to 5,000 resources
+# - 5-10 concurrent users
+# - Delayed insights (15-min collection intervals)
