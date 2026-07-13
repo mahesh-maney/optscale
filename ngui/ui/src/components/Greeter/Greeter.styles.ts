@@ -37,12 +37,9 @@ const useStyles = makeStyles()((theme) => ({
     },
   },
   imagesWithCaptions: {
-    maxWidth: "590px",
+    width: "100%",
     [theme.breakpoints.down("md")]: {
       justifyContent: "center",
-    },
-    [theme.breakpoints.up("xl")]: {
-      maxWidth: "690px",
     },
   },
   imageWithCaptionWrapper: {
@@ -52,8 +49,8 @@ const useStyles = makeStyles()((theme) => ({
     width: "100%",
   },
   image: {
-    maxWidth: "122px",
-    width: "80%",
+    maxWidth: "160px",
+    width: "70%",
     marginBottom: theme.spacing(1.5),
     [theme.breakpoints.down("md")]: {
       width: "50%",
