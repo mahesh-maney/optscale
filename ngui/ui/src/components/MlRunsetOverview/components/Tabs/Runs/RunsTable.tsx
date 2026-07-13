@@ -12,7 +12,7 @@ import MlRunStatusHeaderCell from "components/MlRunStatusHeaderCell";
 import Table from "components/Table";
 import TableLoader from "components/TableLoader";
 import TextWithDataTestId from "components/TextWithDataTestId";
-import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
+import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
 import { getMlTaskRunUrl } from "urls";
 import { isEmptyArray } from "utils/arrays";
 import { duration, startedAt, dataset, hyperparameters, metrics } from "utils/columns";
@@ -22,7 +22,7 @@ import { isEmptyObject } from "utils/objects";
 import { CELL_EMPTY_VALUE } from "utils/tables";
 
 const ExecutorsCellContent = ({ executors }) => {
-  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   return isEmptyArray(executors) ? (
     CELL_EMPTY_VALUE

@@ -8,7 +8,7 @@ import ResourceName from "components/ResourceName";
 import Table from "components/Table";
 import TableLoader from "components/TableLoader";
 import TextWithDataTestId from "components/TextWithDataTestId";
-import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
+import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
 import { expenses, resourceLocation } from "utils/columns";
 import { OPTSCALE_CAPABILITY } from "utils/constants";
 import { getCloudResourceIdentifier } from "utils/resources";
@@ -41,7 +41,7 @@ const STATE_TRANSLATION_MAP = Object.freeze({
 });
 
 const Executors = ({ executors, isLoading }) => {
-  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const columns = useMemo(
     () => [

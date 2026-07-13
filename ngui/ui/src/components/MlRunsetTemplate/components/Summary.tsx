@@ -1,5 +1,5 @@
 import SummaryGrid from "components/SummaryGrid";
-import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
+import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
 import { OPTSCALE_CAPABILITY, SUMMARY_VALUE_COMPONENT_TYPES } from "utils/constants";
 
 type SummaryProps = {
@@ -10,7 +10,7 @@ type SummaryProps = {
 };
 
 const Summary = ({ runsCount, lastRunsetExpenses, totalExpenses, isLoading = false }: SummaryProps) => {
-  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   return (
     <SummaryGrid

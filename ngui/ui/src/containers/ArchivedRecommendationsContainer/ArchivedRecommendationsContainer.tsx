@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ArchivedRecommendations from "components/ArchivedRecommendations";
 import { useIsNebiusConnectionEnabled } from "hooks/useIsNebiusConnectionEnabled";
-import { NEBIUS_RECOMMENDATION_TYPES } from "hooks/useNordstern-DigitalRecommendations";
+import { NEBIUS_RECOMMENDATION_TYPES } from "hooks/useOptscaleRecommendations";
 import { useReactiveDefaultDateRange } from "hooks/useReactiveDefaultDateRange";
 import ArchivedRecommendationService from "services/ArchivedRecommendationService";
 import { DATE_RANGE_TYPE } from "utils/constants";

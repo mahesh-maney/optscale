@@ -1,5 +1,5 @@
 import MlExecutorsTable from "components/MlExecutorsTable";
-import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
+import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
 import { useOrganizationInfo } from "hooks/useOrganizationInfo";
 import MlExecutorsService from "services/MlExecutorsService";
 import { OPTSCALE_CAPABILITY } from "utils/constants";
@@ -16,7 +16,7 @@ const MlExecutorsContainer = ({ dateRange }) => {
     organizationId,
   });
 
-  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   return <MlExecutorsTable executors={getFilteredExecutors(executors)} isLoading={isLoading} withExpenses={isFinOpsEnabled} />;
 };
