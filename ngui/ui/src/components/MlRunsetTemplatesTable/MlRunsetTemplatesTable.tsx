@@ -7,13 +7,13 @@ import FormattedMoney from "components/FormattedMoney";
 import Table from "components/Table";
 import TableLoader from "components/TableLoader";
 import TextWithDataTestId from "components/TextWithDataTestId";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { getMlRunsetTemplateUrl, ML_RUNSET_TEMPLATE_CREATE } from "urls";
 import { mlRunsCount } from "utils/columns";
 import { OPTSCALE_CAPABILITY } from "utils/constants";
 
 const MlRunsetTemplatesTable = ({ data, isLoading }) => {
-  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const columns = useMemo(
     () => [

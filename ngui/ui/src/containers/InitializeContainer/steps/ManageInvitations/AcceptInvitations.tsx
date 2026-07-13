@@ -40,7 +40,7 @@ const AcceptInvitations = ({ invitations, refetchInvitations, onProceed }) => {
       <Box>
         <ButtonLoader
           dataTestId="btn_proceed_to_optscale"
-          messageId="proceedToOptScale"
+          messageId="proceedToNordstern-Digital"
           size="medium"
           color="primary"
           variant="contained"

@@ -3,7 +3,7 @@ import FormLabel from "@mui/material/FormLabel";
 import { FormProvider, useForm } from "react-hook-form";
 import { FormattedMessage } from "react-intl";
 import PageContentDescription from "components/PageContentDescription/PageContentDescription";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { OPTSCALE_CAPABILITY } from "utils/constants";
 import { FIELD_NAMES } from "./constants";
 import {
@@ -25,7 +25,7 @@ import { FormValues } from "./types";
 const UNLIMITED_BUDGET = 999999;
 
 const MlRunsetTemplateForm = ({ tasks, dataSources, onSubmit, onCancel, isLoading = {}, defaultValues, isEdit }) => {
-  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const { isGetAllTasksLoading = false, isGetRunsetTemplateLoading = false, isSubmitLoading = false } = isLoading;
 

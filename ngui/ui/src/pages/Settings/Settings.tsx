@@ -7,7 +7,7 @@ import TabsWrapper from "components/TabsWrapper";
 import InvitationsContainer from "containers/InvitationsContainer";
 import SshSettingsContainer from "containers/SshSettingsContainer";
 import UserEmailNotificationSettingsContainer from "containers/UserEmailNotificationSettingsContainer";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { useOrganizationInfo } from "hooks/useOrganizationInfo";
 import { OPTSCALE_CAPABILITY, SETTINGS_TABS } from "utils/constants";
 import { getEnvironmentVariable } from "utils/env";
@@ -21,7 +21,7 @@ const actionBarDefinition = {
 const TAB_SEARCH_PARAM_NAME = "tab";
 
 const Settings = () => {
-  const isFinOpsCapabilityEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsCapabilityEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const [searchParams, setSearchParams] = useSearchParams();
 

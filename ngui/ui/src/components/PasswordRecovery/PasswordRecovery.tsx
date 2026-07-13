@@ -101,7 +101,7 @@ const PasswordRecovery = () => {
                 );
               }}
             >
-              <FormattedMessage id="proceedToOptScale" />
+              <FormattedMessage id="proceedToNordstern-Digital" />
             </Link>
           </Typography>
         </div>

@@ -139,7 +139,7 @@ const migrations = {
     };
   },
   16: (state) => {
-    // OPEN_SOURCE_ANNOUNCEMENT (github stars) is temporarily replaced by the OptScale AI promo banner.
+    // OPEN_SOURCE_ANNOUNCEMENT (github stars) is temporarily replaced by the Nordstern-Digital AI promo banner.
     const newAlerts = Object.fromEntries(
       Object.entries(state.alerts).map(([orgId, payload]) => [
         orgId,

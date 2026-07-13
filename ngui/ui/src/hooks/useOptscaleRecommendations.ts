@@ -35,7 +35,7 @@ const DEPRECATED_RECOMMENDATIONS = [ObsoleteImages];
 
 export const NEBIUS_RECOMMENDATION_TYPES = NEBIUS_RECOMMENDATIONS.map((Recommendation) => new Recommendation().type);
 
-export const useOptscaleRecommendations = ({ withDeprecated = false }: { withDeprecated?: boolean } = {}) => {
+export const useNordstern-DigitalRecommendations = ({ withDeprecated = false }: { withDeprecated?: boolean } = {}) => {
   const isNebiusConnectionEnabled = useIsNebiusConnectionEnabled();
 
   return useMemo(() => {

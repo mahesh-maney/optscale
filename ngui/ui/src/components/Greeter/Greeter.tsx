@@ -34,7 +34,7 @@ type GreeterProps = {
   content: ReactNode;
 };
 
-const OptScaleLink = () => {
+const Nordstern-DigitalLink = () => {
   const { classes, cx } = useStyles();
   const intl = useIntl();
 
@@ -165,7 +165,7 @@ const Greeter = ({ content }: GreeterProps) => {
       children: (
         <div className={classes.linkWrapper}>
           <LiveDemoButton />
-          <OptScaleLink />
+          <Nordstern-DigitalLink />
         </div>
       ),
     },

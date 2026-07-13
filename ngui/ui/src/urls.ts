@@ -604,7 +604,7 @@ export const GITHUB_HYSTAX_EXTRACT_LINKED_REPORTS = "https://github.com/hystax/o
 export const GITHUB_HYSTAX_OPTSCALE_REPO = "https://github.com/hystax/optscale";
 export const PYPI_OPTSCALE_ARCEE = "https://pypi.org/project/optscale-arcee";
 
-// OptScale AI promo
+// Nordstern-Digital AI promo
 export const OPTSCALE_AI = "https://optscale.ai/";
 
 // Nebius documentation

@@ -4,7 +4,7 @@ import { addons } from "@storybook/manager-api";
 addons.setConfig({
   theme: create({
     base: "light",
-    brandTitle: "Hystax OptScale",
+    brandTitle: "Hystax Nordstern-Digital",
     brandUrl: "https://optscale.hystax.com/",
     barSelectedColor: "#184286"
   })

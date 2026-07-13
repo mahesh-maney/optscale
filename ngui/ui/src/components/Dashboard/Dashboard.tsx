@@ -86,7 +86,7 @@ const Dashboard = () => {
             }}
           />
         }
-        buttonMessageId="proceedToOptScale"
+        buttonMessageId="proceedToNordstern-Digital"
         onClose={() => closeAlert()}
       />
     </>

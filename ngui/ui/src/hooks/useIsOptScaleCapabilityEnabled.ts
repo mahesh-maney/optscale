@@ -6,7 +6,7 @@ type Capability = ObjectValues<typeof OPTSCALE_CAPABILITY>;
 
 type CapabilityParameter = Capability | undefined;
 
-export const useIsOptScaleCapabilityEnabled = (capability: CapabilityParameter) => {
+export const useIsNordstern-DigitalCapabilityEnabled = (capability: CapabilityParameter) => {
   const isMlopsEnabled = useIsMlopsEnabled();
 
   if (capability === OPTSCALE_CAPABILITY.MLOPS && !isMlopsEnabled) {

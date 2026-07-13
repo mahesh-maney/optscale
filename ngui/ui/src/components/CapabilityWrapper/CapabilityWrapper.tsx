@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { OPTSCALE_CAPABILITY } from "utils/constants";
 import { ObjectValues } from "utils/types";
 
@@ -9,7 +9,7 @@ type CapabilityWrapperProps = {
 };
 
 const CapabilityWrapper = ({ children, capability }: CapabilityWrapperProps) => {
-  const isCapabilityEnabled = useIsOptScaleCapabilityEnabled(capability);
+  const isCapabilityEnabled = useIsNordstern-DigitalCapabilityEnabled(capability);
 
   return isCapabilityEnabled ? children : null;
 };

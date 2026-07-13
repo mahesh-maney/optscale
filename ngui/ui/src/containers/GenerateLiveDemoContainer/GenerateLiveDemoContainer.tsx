@@ -41,7 +41,7 @@ const GenerateLiveDemoContainer = ({ email, subscribeToNewsletter }: GenerateLiv
     setHasError(false);
   };
 
-  const redirectToOptscale = useCallback(() => {
+  const redirectToNordstern-Digital = useCallback(() => {
     const { [NEXT_QUERY_PARAMETER_NAME]: next } = getSearchParams() as {
       [NEXT_QUERY_PARAMETER_NAME]: string;
     };
@@ -65,7 +65,7 @@ const GenerateLiveDemoContainer = ({ email, subscribeToNewsletter }: GenerateLiv
 
         const isAlive = selectors.getIsAlive();
         if (isAlive) {
-          return redirectToOptscale();
+          return redirectToNordstern-Digital();
         }
 
         // Clear the storage from "real" organization data and prevent from calling APIs with a "real" scope id.
@@ -91,7 +91,7 @@ const GenerateLiveDemoContainer = ({ email, subscribeToNewsletter }: GenerateLiv
           throw new Error("No token");
         }
 
-        redirectToOptscale();
+        redirectToNordstern-Digital();
       } catch {
         setHasError(true);
       } finally {
@@ -100,7 +100,7 @@ const GenerateLiveDemoContainer = ({ email, subscribeToNewsletter }: GenerateLiv
     };
 
     dispatch(activeLiveDemo);
-  }, [createToken, dispatch, email, hasError, redirectToOptscale, subscribeToNewsletter]);
+  }, [createToken, dispatch, email, hasError, redirectToNordstern-Digital, subscribeToNewsletter]);
 
   return (
     <Stack spacing={SPACING_6} alignItems="center">

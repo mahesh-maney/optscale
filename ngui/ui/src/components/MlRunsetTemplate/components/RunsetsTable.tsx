@@ -9,7 +9,7 @@ import SubTitle from "components/SubTitle";
 import Table from "components/Table";
 import TableLoader from "components/TableLoader";
 import TextWithDataTestId from "components/TextWithDataTestId";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { getMlTaskDetailsUrl, getMlRunsetDetailsUrl } from "urls";
 import { duration, expenses, startedAt, text } from "utils/columns";
 import { ML_RUN_STATUS, OPTSCALE_CAPABILITY } from "utils/constants";
@@ -48,7 +48,7 @@ const RunsetNameCell = ({
 );
 
 const RunsetsTable = ({ runsets, isLoading }) => {
-  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const columns = useMemo(
     () => [

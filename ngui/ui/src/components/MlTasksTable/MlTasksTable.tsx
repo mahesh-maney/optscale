@@ -7,7 +7,7 @@ import KeyValueLabel from "components/KeyValueLabel";
 import MlTasksFilters from "components/MlTasksFilters";
 import Table from "components/Table";
 import TextWithDataTestId from "components/TextWithDataTestId";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { ML_TASK_CREATE } from "urls";
 import { duration, metrics, mlTaskLastRun, mlTaskName } from "utils/columns";
 import { OPTSCALE_CAPABILITY } from "utils/constants";
@@ -15,7 +15,7 @@ import { SPACING_1 } from "utils/layouts";
 import { getTasksMetricsKeyNameEntries, getFirstMetricEntryKey } from "utils/ml";
 
 const MlTasksTable = ({ tasks, filterValues, appliedFilters, onFilterChange }) => {
-  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const metricsKeyNameEntries = getTasksMetricsKeyNameEntries(tasks);
 

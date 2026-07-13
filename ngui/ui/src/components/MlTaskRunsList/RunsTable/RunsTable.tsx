@@ -10,7 +10,7 @@ import MlRunStatusCell from "components/MlRunStatusCell";
 import MlRunStatusHeaderCell from "components/MlRunStatusHeaderCell";
 import Table from "components/Table";
 import TextWithDataTestId from "components/TextWithDataTestId";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { getMlTaskRunUrl, getMlRunsetDetailsUrl } from "urls";
 import { duration, startedAt, hyperparameters, dataset, metrics, tags } from "utils/columns";
 import { FORMATTED_MONEY_TYPES, OPTSCALE_CAPABILITY } from "utils/constants";
@@ -20,7 +20,7 @@ import { isEmptyObject } from "utils/objects";
 const RunsTable = ({ runs }) => {
   const theme = useTheme();
 
-  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   const formatMoney = useMoneyFormatter();
 

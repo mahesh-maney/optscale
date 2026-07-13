@@ -5,7 +5,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import CheckboxComponent from "components/Checkbox";
 import { Checkbox as CheckboxField, NumberInput } from "components/forms/common/fields";
 import Tooltip from "components/Tooltip";
-import { useIsOptScaleCapabilityEnabled } from "hooks/useIsOptScaleCapabilityEnabled";
+import { useIsNordstern-DigitalCapabilityEnabled } from "hooks/useIsNordstern-DigitalCapabilityEnabled";
 import { useOrganizationInfo } from "hooks/useOrganizationInfo";
 import { MAX_INT_32, OPTSCALE_CAPABILITY } from "utils/constants";
 import { SPACING_1 } from "utils/layouts";
@@ -142,7 +142,7 @@ const GoalsPlateau = () => (
 );
 
 const AbortConditionsFields = () => {
-  const isFinOpsEnabled = useIsOptScaleCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
+  const isFinOpsEnabled = useIsNordstern-DigitalCapabilityEnabled(OPTSCALE_CAPABILITY.FINOPS);
 
   return (
     <Stack spacing={SPACING_1}>

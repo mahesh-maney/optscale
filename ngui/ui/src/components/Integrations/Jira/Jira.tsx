@@ -24,7 +24,7 @@ const Jira = ({
       title={<Title icon={<JiraIcon />} label={<FormattedMessage id="jira" />} />}
       button={
         <ButtonLoader
-          messageId="getOptScaleJiraApp"
+          messageId="getNordstern-DigitalJiraApp"
           isLoading={isGetJiraOrganizationStatusLoading}
           startIcon={<JiraIcon />}
           color="primary"

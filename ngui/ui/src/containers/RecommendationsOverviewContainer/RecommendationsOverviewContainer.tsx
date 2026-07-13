@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { RecommendationModal } from "components/SideModalManager/SideModals";
 import { useGetIsRecommendationsDownloadAvailable } from "hooks/useGetIsRecommendationsDownloadAvailable";
 import { useOpenSideModal } from "hooks/useOpenSideModal";
-import { useOptscaleRecommendations } from "hooks/useOptscaleRecommendations";
+import { useNordstern-DigitalRecommendations } from "hooks/useNordstern-DigitalRecommendations";
 import { ALL_SERVICES, useRecommendationServices } from "hooks/useRecommendationServices";
 import { useRiSpExpensesSummary } from "hooks/useRiSpExpensesSummary";
 import { useSyncQueryParamWithState } from "hooks/useSyncQueryParamWithState";
@@ -76,7 +76,7 @@ const RecommendationsOverviewContainer = ({
 
   const { data, isDataReady } = useGetOptimizationsOverview(selectedDataSourceIds);
 
-  const optscaleRecommendations = useOptscaleRecommendations();
+  const optscaleRecommendations = useNordstern-DigitalRecommendations();
 
   const organizationRecommendationOptions = options
     .filter(({ name }: { name: string }) =>

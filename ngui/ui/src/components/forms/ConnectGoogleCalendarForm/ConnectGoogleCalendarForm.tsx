@@ -35,7 +35,7 @@ const ConnectGoogleCalendarForm = ({
           <Box mb={1}>
             <Typography>
               <FormattedMessage
-                id="toConnectGoogleCalendarToOptScale"
+                id="toConnectGoogleCalendarToNordstern-Digital"
                 values={{
                   br: <br />,
                   strong: (chunks) => <strong>{chunks}</strong>,

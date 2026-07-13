@@ -22,7 +22,7 @@ type ChartExportProps = {
 };
 
 const defaultConfig: FileNameConfig = {
-  title: "OptScale_chart",
+  title: "Nordstern-Digital_chart",
   fileFormat: "png",
   withTime: true,
 };

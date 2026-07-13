@@ -7,7 +7,7 @@ import {
   LocalStorageBottleneck,
   SpotInstancesUsage,
 } from "containers/RecommendationsOverviewContainer/recommendations/ml";
-import { useOptscaleRecommendations } from "./useOptscaleRecommendations";
+import { useNordstern-DigitalRecommendations } from "./useNordstern-DigitalRecommendations";
 
 const ML_RECOMMENDATIONS = Object.fromEntries(
   [CrossRegionTraffic, ExecutorsReservation, ExecutorsUpgrade, GpuMemory, LocalStorageBottleneck, SpotInstancesUsage].map(
@@ -16,7 +16,7 @@ const ML_RECOMMENDATIONS = Object.fromEntries(
 );
 
 export const useAllRecommendations = ({ withDeprecated = false }: { withDeprecated?: boolean } = {}) => {
-  const optscaleRecommendation = useOptscaleRecommendations({ withDeprecated });
+  const optscaleRecommendation = useNordstern-DigitalRecommendations({ withDeprecated });
 
   return useMemo(() => ({ ...ML_RECOMMENDATIONS, ...optscaleRecommendation }), [optscaleRecommendation]);
 };

@@ -31,7 +31,7 @@ it("renders without crashing", () => {
             }}
           />
         }
-        buttonMessageId="proceedToOptScale"
+        buttonMessageId="proceedToNordstern-Digital"
       />
     </TestProvider>
   );

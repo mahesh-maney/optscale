@@ -580,7 +580,7 @@ const ProfilingIntegration = ({ profilingToken, taskKey, isLoading = false }: Pr
     <div>
       <Typography gutterBottom>
         <FormattedMessage
-          id="mlProfilingIntegration.checkOptscaleArceePypi"
+          id="mlProfilingIntegration.checkNordstern-DigitalArceePypi"
           values={{
             link: (chunks) => (
               <Link data-test-id="link_check_pypi" href={PYPI_OPTSCALE_ARCEE} target="_blank" rel="noopener">
