@@ -1,10 +1,7 @@
 import { ReactNode } from "react";
-import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import { Stack } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import Link from "@mui/material/Link";
 import { useTheme } from "@mui/material/styles";
-import Typography from "@mui/material/Typography";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import anomalyDetectionToAvoidBudgetOverruns from "assets/welcome/anomaly-detection-to-avoid-budget-overruns.svg";
@@ -14,16 +11,13 @@ import finopsReadinessMaturityAssessment from "assets/welcome/finops-readiness-m
 import geoNetworkTrafficCostMap from "assets/welcome/geo-network-traffic-cost-map.svg";
 import itEnvironmentManagement from "assets/welcome/it-environment-management.svg";
 import Button from "components/Button";
-import CustomersGallery from "components/CustomersGallery";
-import IconLabel from "components/IconLabel";
 import IntegrationsGallery from "components/IntegrationsGallery";
 import Logo from "components/Logo";
 import SubTitle from "components/SubTitle";
 import TopAlertWrapper from "components/TopAlertWrapper";
 import { ALERT_TYPES } from "components/TopAlertWrapper/constants";
 import { useIsDownMediaQuery, useIsUpMediaQuery } from "hooks/useMediaQueries";
-import { HYSTAX, LIVE_DEMO, OPTSCALE_CAPABILITY_QUERY_PARAMETER_NAME } from "urls";
-import { tag as tagHotjar } from "utils/hotjar";
+import { LIVE_DEMO, OPTSCALE_CAPABILITY_QUERY_PARAMETER_NAME } from "urls";
 import { SPACING_2, SPACING_6, SPACING_1 } from "utils/layouts";
 import { isEven } from "utils/math";
 import { getSearchParams } from "utils/network";
@@ -34,32 +28,6 @@ type GreeterProps = {
   content: ReactNode;
 };
 
-const OptScaleLink = () => {
-  const { classes, cx } = useStyles();
-  const intl = useIntl();
-
-  return (
-    <Typography component="div" variant="body2" color="white">
-      <IconLabel
-        icon={<LanguageOutlinedIcon className={cx(classes.webIconMargin)} data-test-id="icon_link_optscale_site" />}
-        label={
-          <Link
-            data-test-id="link_optscale_site"
-            href={HYSTAX}
-            onClick={() => {
-              tagHotjar(["went_optscale_website"]);
-            }}
-            color="inherit"
-            target="_blank"
-            rel="noopener"
-          >
-            {intl.formatMessage({ id: "hystaxDotCom" })}
-          </Link>
-        }
-      />
-    </Typography>
-  );
-};
 
 const ImagesWithCaptions = () => {
   const intl = useIntl();
@@ -165,7 +133,6 @@ const Greeter = ({ content }: GreeterProps) => {
       children: (
         <div className={classes.linkWrapper}>
           <LiveDemoButton />
-          <OptScaleLink />
         </div>
       ),
     },
@@ -185,11 +152,6 @@ const Greeter = ({ content }: GreeterProps) => {
       key: "bannerAndText",
       className: classes.centeredFlexColumnDirection,
       children: <ImagesWithCaptions />,
-    },
-    {
-      key: "customers",
-      className: classes.centeredFlexColumnDirection,
-      children: <CustomersGallery />,
     },
     {
       key: "integrations",
