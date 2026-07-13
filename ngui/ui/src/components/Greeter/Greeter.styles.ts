@@ -55,8 +55,8 @@ const useStyles = makeStyles()((theme) => ({
     width: "100%",
   },
   image: {
-    width: 48,
-    height: 48,
+    width: 80,
+    height: 80,
     flexShrink: 0,
     objectFit: "contain",
   },
