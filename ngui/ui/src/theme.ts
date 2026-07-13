@@ -1,5 +1,5 @@
-// Hystax palette: https://cdn.hystax.com/Hystax/Hystax-Guideline-2020.pdf
-// Material design color tool: https://material.io/resources/color/
+// Nordstern-Digital Design System
+// Modern enterprise FinOps palette — high contrast, clean SaaS aesthetic
 
 import { common } from "@mui/material/colors";
 import { createTheme, alpha, darken, lighten } from "@mui/material/styles";
@@ -22,53 +22,59 @@ const applyPaletteSettings = (settings) => {
     ...(isEmptySetting(settingName) ? {} : settings.palette[settingName]),
   });
 
+  // Deep Indigo Blue — enterprise trust anchor
   const primary = mergeIfSettingIsNotEmpty(
     {
-      main: "#004C74",
+      main: "#1E40AF",
     },
     "primary"
   );
 
+  // Slate — neutral system color
   const info = mergeIfSettingIsNotEmpty(
     {
-      main: "#5E6A7F",
-      header: getLighten("#5E6A7F", 0.93),
+      main: "#64748B",
+      header: common.white,
     },
     "info"
   );
 
+  // Sky Blue — primary CTA / action color
   const secondary = mergeIfSettingIsNotEmpty(
     {
-      main: "#F58535",
-      contrastText: getDarken(info.main, 0.8),
+      main: "#0EA5E9",
+      contrastText: common.white,
     },
     "secondary"
   );
 
+  // Emerald — savings, positive, cost-down trends
   const success = mergeIfSettingIsNotEmpty(
     {
-      main: "#007E00",
+      main: "#059669",
     },
     "success"
   );
 
+  // Vivid Red — alerts, critical spend anomalies
   const error = mergeIfSettingIsNotEmpty(
     {
-      main: "#B00020",
+      main: "#DC2626",
     },
     "error"
   );
 
+  // Amber — warnings, budget caution
   const warning = mergeIfSettingIsNotEmpty(
     {
-      main: "#906B00",
+      main: "#D97706",
     },
     "warning"
   );
 
   const text = mergeIfSettingIsNotEmpty(
     {
-      primary: getDarken(info.main),
+      primary: "#1E293B",   // Slate 800 — high-contrast readable
       secondary: primary.main,
     },
     "text"
@@ -84,27 +90,29 @@ const applyPaletteSettings = (settings) => {
     text,
   };
 };
+
 const applyChartPaletteSettings = (settings) => {
   const isEmptySetting = (name) => isEmptyArray(settings.chartPalette?.[name] ?? []);
 
+  // Modern vibrant data visualization palette
   const chart = isEmptySetting("chart")
     ? [
-        "#4AB4EE",
-        "#FFC348",
-        "#30D5C8",
-        "#9950B1",
-        "#4A63EE",
-        "#FF6648",
-        "#30D575",
-        "#B19950",
-        "#834AEE",
-        "#48E1FF",
-        "#D53090",
-        "#99B150",
+        "#0EA5E9", // sky blue
+        "#10B981", // emerald
+        "#F59E0B", // amber
+        "#8B5CF6", // violet
+        "#EC4899", // pink
+        "#06B6D4", // cyan
+        "#EF4444", // red
+        "#84CC16", // lime
+        "#F97316", // orange
+        "#14B8A6", // teal
+        "#6366F1", // indigo
+        "#A855F7", // purple
       ]
     : settings.chartPalette.chart;
 
-  const monoChart = isEmptySetting("monoChart") ? ["#4AB4EE"] : settings.chartPalette.monoChart;
+  const monoChart = isEmptySetting("monoChart") ? ["#0EA5E9"] : settings.chartPalette.monoChart;
 
   return {
     chart,
@@ -115,111 +123,59 @@ const applyChartPaletteSettings = (settings) => {
 const applyGoogleMapPaletteSettings = (basicColorsPalette) => [
   {
     elementType: "geometry",
-    stylers: [
-      {
-        color: "#ffffff",
-      },
-    ],
+    stylers: [{ color: "#F8FAFC" }],
   },
   {
     elementType: "labels.icon",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     elementType: "labels.text.fill",
-    stylers: [
-      {
-        color: basicColorsPalette.info.main,
-      },
-    ],
+    stylers: [{ color: basicColorsPalette.info.main }],
   },
   {
     elementType: "labels.text.stroke",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "administrative",
     elementType: "geometry",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "administrative.land_parcel",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "administrative.neighborhood",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "poi",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "poi",
     elementType: "labels.text",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "road",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "transit",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "water",
     elementType: "geometry",
-    stylers: [
-      {
-        color: "#DEE1E5",
-      },
-    ],
+    stylers: [{ color: "#CBD5E1" }],
   },
   {
     featureType: "water",
     elementType: "labels.text",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
+    stylers: [{ visibility: "off" }],
   },
 ];
 
@@ -243,28 +199,59 @@ const getThemeConfig = (settings = {}) => {
   const googleMapPalette = applyGoogleMapPaletteSettings(baseColorsPalette);
 
   // Actions
-  const ACTION_HOVER = getLighten(info.main, 0.9);
+  const ACTION_HOVER = getLighten(info.main, 0.92);
   const ACTION_ACTIVE = primary.main;
   const ACTION_SELECTED = secondary.main;
 
   // Misc
-  const BACKGROUND = getLighten(info.main, 0.95);
-  const SKELETON_COLOR = getLighten(info.main, 0.8);
+  const BACKGROUND = "#F1F5F9"; // Slate 100 — clean enterprise bg
+  const SKELETON_COLOR = "#E2E8F0"; // Slate 200
+
+  // Refined shadow tokens
+  const SHADOW_SM = "0px 1px 3px rgba(15,23,42,0.08), 0px 1px 2px rgba(15,23,42,0.04)";
+  const SHADOW_MD = "0px 4px 6px -1px rgba(15,23,42,0.08), 0px 2px 4px -1px rgba(15,23,42,0.04)";
+  const SHADOW_LG = "0px 10px 15px -3px rgba(15,23,42,0.08), 0px 4px 6px -2px rgba(15,23,42,0.04)";
+  const SHADOW_XL = "0px 20px 25px -5px rgba(15,23,42,0.08), 0px 8px 10px -6px rgba(15,23,42,0.04)";
 
   return Object.freeze({
+    shape: {
+      borderRadius: 8,
+    },
     typography: {
-      fontFamily: "'Ubuntu', sans-serif",
+      fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      fontWeightLight: 300,
+      fontWeightRegular: 400,
+      fontWeightMedium: 500,
+      fontWeightBold: 600,
+      h1: { fontWeight: 700, letterSpacing: "-0.02em" },
+      h2: { fontWeight: 700, letterSpacing: "-0.01em" },
+      h3: { fontWeight: 600, letterSpacing: "-0.01em" },
+      h4: { fontWeight: 600 },
+      h5: { fontWeight: 600 },
+      h6: { fontWeight: 600 },
+      subtitle1: { fontWeight: 500 },
+      subtitle2: { fontWeight: 500 },
+      body1: { fontWeight: 400 },
+      body2: { fontWeight: 400 },
+      button: { fontWeight: 500, textTransform: "none" as const, letterSpacing: "0.01em" },
+      caption: { fontWeight: 400, color: "#64748B" },
+      overline: { fontWeight: 600, letterSpacing: "0.08em" },
       mono: {
-        fontFamily: "'Ubuntu Mono', monospace",
+        fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
       },
     },
     components: {
       MuiAccordion: {
         styleOverrides: {
           root: {
+            boxShadow: SHADOW_SM,
+            border: "1px solid rgba(15,23,42,0.06)",
+            borderRadius: "8px !important",
             "&:before": {
-              // disable border between accordions
               display: "none",
+            },
+            "&.Mui-expanded": {
+              margin: "8px 0",
             },
           },
         },
@@ -289,29 +276,68 @@ const getThemeConfig = (settings = {}) => {
         styleOverrides: {
           option: ({ theme }) => ({
             "&.MuiAutocomplete-option": {
-              /*
-                Make option font styles similar to the MuiMenuItem
-              */
               ...theme.typography.body2,
-              /* 
-                When options are selected, Autocomplete does not add any Mui classes, 
-                so we need to rely on the aria-selected element property instead.
-              */
               "&[aria-selected='true']": {
-                backgroundColor: ACTION_SELECTED,
-                color: secondary.contrastText,
+                backgroundColor: getLighten(secondary.main, 0.85),
+                color: getDarken(secondary.main, 0.3),
+                fontWeight: 500,
                 "&.Mui-focused": {
-                  backgroundColor: ACTION_SELECTED,
+                  backgroundColor: getLighten(secondary.main, 0.8),
                 },
               },
             },
           }),
+          paper: {
+            boxShadow: SHADOW_LG,
+            border: "1px solid rgba(15,23,42,0.06)",
+          },
+        },
+      },
+      MuiAppBar: {
+        styleOverrides: {
+          root: {
+            boxShadow: "none",
+            borderBottom: "1px solid rgba(15,23,42,0.08)",
+          },
         },
       },
       MuiButton: {
         defaultProps: {
           size: "small",
           color: "info",
+        },
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            fontWeight: 500,
+            letterSpacing: "0.01em",
+            textTransform: "none",
+          },
+          contained: {
+            boxShadow: SHADOW_SM,
+            "&:hover": {
+              boxShadow: SHADOW_MD,
+            },
+          },
+          containedPrimary: {
+            background: `linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%)`,
+            "&:hover": {
+              background: `linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%)`,
+            },
+          },
+          containedSecondary: {
+            background: `linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%)`,
+            "&:hover": {
+              background: `linear-gradient(135deg, #0369A1 0%, #0284C7 100%)`,
+            },
+          },
+          outlined: {
+            borderWidth: "1.5px",
+            "&:hover": {
+              borderWidth: "1.5px",
+              backgroundColor: alpha(primary.main, 0.04),
+            },
+          },
         },
         variants: [
           {
@@ -345,10 +371,30 @@ const getThemeConfig = (settings = {}) => {
           color: "info",
         },
       },
+      MuiCard: {
+        styleOverrides: {
+          root: {
+            boxShadow: SHADOW_SM,
+            border: "1px solid rgba(15,23,42,0.06)",
+            backgroundImage: "none",
+            "&:hover": {
+              boxShadow: SHADOW_MD,
+            },
+          },
+        },
+      },
       MuiCardHeader: {
         styleOverrides: {
           content: {
             overflow: "hidden",
+          },
+          title: {
+            fontWeight: 600,
+            fontSize: "1rem",
+          },
+          subheader: {
+            fontSize: "0.8125rem",
+            color: "#64748B",
           },
         },
       },
@@ -362,19 +408,71 @@ const getThemeConfig = (settings = {}) => {
           },
         },
       },
+      MuiChip: {
+        styleOverrides: {
+          root: {
+            fontWeight: 500,
+            fontSize: "0.75rem",
+            borderRadius: 6,
+          },
+          filled: {
+            "&.MuiChip-colorSuccess": {
+              backgroundColor: getLighten(success.main, 0.85),
+              color: getDarken(success.main, 0.2),
+            },
+            "&.MuiChip-colorError": {
+              backgroundColor: getLighten(error.main, 0.85),
+              color: getDarken(error.main, 0.1),
+            },
+            "&.MuiChip-colorWarning": {
+              backgroundColor: getLighten(warning.main, 0.85),
+              color: getDarken(warning.main, 0.2),
+            },
+            "&.MuiChip-colorInfo": {
+              backgroundColor: getLighten(info.main, 0.85),
+              color: getDarken(info.main, 0.2),
+            },
+          },
+        },
+      },
       MuiCssBaseline: {
         styleOverrides: (theme) => ({
           "#root": { display: "flex", flexDirection: "column", minHeight: "100vh" },
+          "*": {
+            scrollbarWidth: "thin",
+            scrollbarColor: `${getLighten(info.main, 0.5)} transparent`,
+          },
+          "*::-webkit-scrollbar": {
+            width: "6px",
+            height: "6px",
+          },
+          "*::-webkit-scrollbar-track": {
+            background: "transparent",
+          },
+          "*::-webkit-scrollbar-thumb": {
+            backgroundColor: getLighten(info.main, 0.5),
+            borderRadius: "3px",
+          },
           // https://github.com/mui/material-ui/issues/33519
           "input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active": {
             WebkitBoxShadow: `0 0 0 30px ${getWebkitAutofillBackgroundColor(theme)} inset !important`,
           },
         }),
       },
+      MuiDialog: {
+        styleOverrides: {
+          paper: {
+            boxShadow: SHADOW_XL,
+            borderRadius: 12,
+            border: "1px solid rgba(15,23,42,0.06)",
+          },
+        },
+      },
       MuiDialogActions: {
         styleOverrides: {
           root: {
             justifyContent: "center",
+            padding: "16px 24px",
           },
         },
       },
@@ -382,6 +480,15 @@ const getThemeConfig = (settings = {}) => {
         styleOverrides: {
           root: {
             textAlign: "center",
+            fontWeight: 600,
+            fontSize: "1.125rem",
+          },
+        },
+      },
+      MuiDivider: {
+        styleOverrides: {
+          root: {
+            borderColor: "rgba(15,23,42,0.08)",
           },
         },
       },
@@ -410,8 +517,9 @@ const getThemeConfig = (settings = {}) => {
             marginLeft: 0,
             marginRight: 0,
             padding: 8,
+            borderRadius: 8,
             "&:hover": {
-              backgroundColor: alpha(ACTION_HOVER, 0.5),
+              backgroundColor: alpha(info.main, 0.08),
             },
           },
         },
@@ -420,6 +528,12 @@ const getThemeConfig = (settings = {}) => {
         defaultProps: {
           size: "small",
         },
+        styleOverrides: {
+          root: {
+            fontWeight: 500,
+            fontSize: "0.875rem",
+          },
+        },
       },
       MuiInputBase: {
         defaultProps: {
@@ -427,11 +541,24 @@ const getThemeConfig = (settings = {}) => {
         },
         styleOverrides: {
           root: ({ theme }) => ({
-            // https://github.com/mui/material-ui/issues/33519
+            borderRadius: 8,
             "&:has(> input:-webkit-autofill)": {
               backgroundColor: getWebkitAutofillBackgroundColor(theme),
             },
           }),
+        },
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: secondary.main,
+            },
+          },
+          notchedOutline: {
+            borderColor: "rgba(15,23,42,0.15)",
+          },
         },
       },
       MuiLink: {
@@ -440,7 +567,20 @@ const getThemeConfig = (settings = {}) => {
         },
         styleOverrides: {
           root: {
-            fontWeight: "bold",
+            fontWeight: 500,
+            color: secondary.main,
+            "&:hover": {
+              color: getDarken(secondary.main, 0.2),
+            },
+          },
+        },
+      },
+      MuiLinearProgress: {
+        styleOverrides: {
+          root: {
+            borderRadius: 4,
+            height: 6,
+            backgroundColor: getLighten(info.main, 0.88),
           },
         },
       },
@@ -459,12 +599,14 @@ const getThemeConfig = (settings = {}) => {
             paddingBottom: "0.375rem",
           },
           root: {
+            borderRadius: 6,
             "&.Mui-selected": {
               color: secondary.contrastText,
+              backgroundColor: secondary.main,
             },
             "&.Mui-focusVisible": {
-              backgroundColor: getLighten(secondary.main),
-              color: secondary.contrastText,
+              backgroundColor: getLighten(secondary.main, 0.85),
+              color: getDarken(secondary.main, 0.3),
             },
           },
         },
@@ -476,21 +618,51 @@ const getThemeConfig = (settings = {}) => {
           },
         },
       },
+      MuiMenu: {
+        styleOverrides: {
+          paper: {
+            boxShadow: SHADOW_LG,
+            border: "1px solid rgba(15,23,42,0.06)",
+            borderRadius: 10,
+          },
+        },
+      },
       MuiMenuItem: {
         defaultProps: {
           dense: true,
         },
         styleOverrides: {
           root: {
-            // https://github.com/mui-org/material-ui/issues/29842
+            borderRadius: 6,
+            margin: "1px 4px",
             "&.Mui-selected": {
-              backgroundColor: ACTION_SELECTED,
-              color: secondary.contrastText,
-              "&.Mui-focusVisible": { background: ACTION_SELECTED },
+              backgroundColor: getLighten(secondary.main, 0.85),
+              color: getDarken(secondary.main, 0.3),
+              fontWeight: 500,
+              "&.Mui-focusVisible": { backgroundColor: getLighten(secondary.main, 0.8) },
               "&:hover": {
-                backgroundColor: ACTION_SELECTED,
+                backgroundColor: getLighten(secondary.main, 0.8),
               },
             },
+          },
+        },
+      },
+      MuiPaper: {
+        styleOverrides: {
+          root: {
+            backgroundImage: "none",
+          },
+          elevation1: {
+            boxShadow: SHADOW_SM,
+          },
+          elevation2: {
+            boxShadow: SHADOW_MD,
+          },
+          elevation3: {
+            boxShadow: SHADOW_LG,
+          },
+          elevation4: {
+            boxShadow: SHADOW_XL,
           },
         },
       },
@@ -498,6 +670,7 @@ const getThemeConfig = (settings = {}) => {
         styleOverrides: {
           root: {
             backgroundColor: SKELETON_COLOR,
+            borderRadius: 6,
           },
         },
       },
@@ -505,6 +678,7 @@ const getThemeConfig = (settings = {}) => {
         styleOverrides: {
           label: {
             color: text.primary,
+            fontWeight: 500,
           },
           labelContainer: {
             color: text.primary,
@@ -515,34 +689,10 @@ const getThemeConfig = (settings = {}) => {
         styleOverrides: {
           root: {
             minHeight: "3rem",
-          },
-        },
-      },
-      MuiTable: {
-        defaultProps: {
-          size: "small",
-        },
-      },
-      MuiTableSortLabel: {
-        styleOverrides: {
-          root: {
-            "&:hover": {
-              color: text.primary,
-              // Apply color only to the sort arrow icon
-              "> svg:last-child": {
-                color: primary.main,
-              },
-            },
-            "&.Mui-active": {
-              color: primary.main,
-            },
-          },
-        },
-      },
-      MuiAlert: {
-        styleOverrides: {
-          action: {
-            paddingTop: 0,
+            fontWeight: 500,
+            fontSize: "0.875rem",
+            textTransform: "none",
+            letterSpacing: "0.01em",
           },
         },
       },
@@ -551,11 +701,120 @@ const getThemeConfig = (settings = {}) => {
           root: {
             minHeight: "2rem",
           },
+          indicator: {
+            height: 3,
+            borderRadius: "3px 3px 0 0",
+            backgroundColor: secondary.main,
+          },
+        },
+      },
+      MuiTable: {
+        defaultProps: {
+          size: "small",
+        },
+      },
+      MuiTableHead: {
+        styleOverrides: {
+          root: {
+            backgroundColor: "#F8FAFC",
+          },
+        },
+      },
+      MuiTableCell: {
+        styleOverrides: {
+          head: {
+            fontWeight: 600,
+            fontSize: "0.75rem",
+            textTransform: "uppercase",
+            letterSpacing: "0.05em",
+            color: "#64748B",
+            borderBottom: "2px solid rgba(15,23,42,0.08)",
+          },
+          body: {
+            borderBottom: "1px solid rgba(15,23,42,0.06)",
+          },
+        },
+      },
+      MuiTableRow: {
+        styleOverrides: {
+          root: {
+            "&:hover": {
+              backgroundColor: alpha(info.main, 0.03),
+            },
+            "&.Mui-selected": {
+              backgroundColor: alpha(secondary.main, 0.06),
+              "&:hover": {
+                backgroundColor: alpha(secondary.main, 0.09),
+              },
+            },
+          },
+        },
+      },
+      MuiTableSortLabel: {
+        styleOverrides: {
+          root: {
+            "&:hover": {
+              color: text.primary,
+              "> svg:last-child": {
+                color: secondary.main,
+              },
+            },
+            "&.Mui-active": {
+              color: secondary.main,
+            },
+          },
+        },
+      },
+      MuiAlert: {
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            border: "1px solid",
+          },
+          standardSuccess: {
+            backgroundColor: getLighten(success.main, 0.9),
+            borderColor: getLighten(success.main, 0.6),
+            color: getDarken(success.main, 0.2),
+          },
+          standardError: {
+            backgroundColor: getLighten(error.main, 0.9),
+            borderColor: getLighten(error.main, 0.6),
+            color: getDarken(error.main, 0.1),
+          },
+          standardWarning: {
+            backgroundColor: getLighten(warning.main, 0.9),
+            borderColor: getLighten(warning.main, 0.6),
+            color: getDarken(warning.main, 0.2),
+          },
+          standardInfo: {
+            backgroundColor: getLighten(secondary.main, 0.9),
+            borderColor: getLighten(secondary.main, 0.6),
+            color: getDarken(secondary.main, 0.3),
+          },
+          action: {
+            paddingTop: 0,
+          },
         },
       },
       MuiTextField: {
         defaultProps: {
           size: "small",
+        },
+      },
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: {
+            backgroundColor: "#0F172A",
+            color: "#F8FAFC",
+            fontSize: "0.75rem",
+            fontWeight: 500,
+            borderRadius: 6,
+            padding: "6px 10px",
+            boxShadow: SHADOW_MD,
+          },
+          arrow: {
+            color: "#0F172A",
+          },
         },
       },
       MuiToolbar: {
@@ -594,23 +853,26 @@ const getThemeConfig = (settings = {}) => {
       common,
       background: {
         default: BACKGROUND,
+        paper: common.white,
       },
       text,
+      divider: "rgba(15,23,42,0.08)",
       lightYellow: {
-        main: "#FFC348",
+        main: "#FBBF24",
+        contrastText: "#78350F",
       },
       lightBlue: {
-        main: "#4AB4EE",
+        main: "#0EA5E9",
         contrastText: common.white,
       },
       gold: {
-        main: "#FFD700",
+        main: "#F59E0B",
       },
       silver: {
-        main: "#C0C0C0",
+        main: "#94A3B8",
       },
       bronze: {
-        main: "#CD7F32",
+        main: "#B45309",
       },
       chart,
       monoChart,
@@ -619,13 +881,13 @@ const getThemeConfig = (settings = {}) => {
         default: text.primary,
         error: error.main,
         background: BACKGROUND,
-        background_warning: BACKGROUND,
-        string: text.primary,
-        number: text.primary,
-        colon: text.primary,
-        keys: text.primary,
-        keys_whiteSpace: text.primary,
-        primitive: text.primary,
+        background_warning: getLighten(warning.main, 0.92),
+        string: getDarken(success.main, 0.1),
+        number: getDarken(secondary.main, 0.1),
+        colon: info.main,
+        keys: primary.main,
+        keys_whiteSpace: primary.main,
+        primitive: getDarken(warning.main, 0.1),
       },
     },
   });
@@ -641,15 +903,13 @@ const PDF_THEME = {
     footerNote: 10,
   },
   colors: {
-    // TODO: Make this color configurable, get PRIMARY (`getLighten(PRIMARY)`) from `theme`
-    link: getLighten("#004C74"),
+    link: getLighten("#1E40AF"),
   },
   logoWidth: 120,
 };
 
-// TODO: applyChartPaletteSettings needs to be rewritten, adding one one chart palette affects multiple files,
-// hard to support and maintain.
-export const RI_SP_CHART_PALETTE = ["#9950B1", "#4AB4EE", "#FFC348", "#30D5C8"];
+// RI/SP chart palette — aligned with new design system
+export const RI_SP_CHART_PALETTE = ["#8B5CF6", "#0EA5E9", "#F59E0B", "#10B981"];
 
 export default (settings = {}) => customResponsiveFontSizes(createTheme(getThemeConfig(settings)), settings);
 

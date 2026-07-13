@@ -6,12 +6,14 @@ export const DRAWER_WIDTH = 205;
 const useStyles = makeStyles()((theme) => ({
   appBar: {
     boxShadow: "none",
+    borderBottom: `1px solid rgba(15,23,42,0.08)`,
   },
   toolbar: {
     display: "flex",
     height: theme.spacing(7),
     justifyContent: "space-between",
     backgroundColor: theme.palette.info.header,
+    color: theme.palette.text.primary,
   },
   logo: {
     [theme.breakpoints.down("md")]: {
