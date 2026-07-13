@@ -9,29 +9,25 @@ import finopsCloudCostOptimization from "assets/welcome/finops-cloud-cost-optimi
 import finopsReadinessMaturityAssessment from "assets/welcome/finops-readiness-maturity-assessment.svg";
 import geoNetworkTrafficCostMap from "assets/welcome/geo-network-traffic-cost-map.svg";
 import itEnvironmentManagement from "assets/welcome/it-environment-management.svg";
-import IntegrationsGallery from "components/IntegrationsGallery";
 import Logo from "components/Logo";
 import SubTitle from "components/SubTitle";
 import TopAlertWrapper from "components/TopAlertWrapper";
 import { ALERT_TYPES } from "components/TopAlertWrapper/constants";
 import { useIsDownMediaQuery, useIsUpMediaQuery } from "hooks/useMediaQueries";
-import { SPACING_2, SPACING_6, SPACING_1 } from "utils/layouts";
-import { isEven } from "utils/math";
+import { SPACING_2, SPACING_4, SPACING_1 } from "utils/layouts";
 import useStyles from "./Greeter.styles";
 
 type GreeterProps = {
   content: ReactNode;
 };
 
-
 const ImagesWithCaptions = () => {
   const intl = useIntl();
   const { classes, cx } = useStyles();
-
   const isUpLg = useIsUpMediaQuery("lg");
 
   return (
-    <Grid container spacing={isUpLg ? SPACING_6 : SPACING_2} className={classes.imagesWithCaptions}>
+    <Grid container spacing={isUpLg ? SPACING_4 : SPACING_2} className={classes.imagesWithCaptions}>
       {[
         { caption: "optscale.welcome.caption1", src: finopsCloudCostOptimization },
         { caption: "optscale.welcome.caption2", src: cloudResourceUsageCostTransparency },
@@ -40,7 +36,7 @@ const ImagesWithCaptions = () => {
         { caption: "optscale.welcome.caption5", src: itEnvironmentManagement },
         { caption: "optscale.welcome.caption6", src: geoNetworkTrafficCostMap },
       ].map(({ caption, src }, index) => (
-        <Grid item lg={4} md={4} sm={6} key={caption} className={classes.imageWithCaptionWrapper}>
+        <Grid item lg={4} md={4} sm={6} xs={6} key={caption} className={classes.imageWithCaptionWrapper}>
           <img
             src={src}
             alt={intl.formatMessage({ id: caption })}
@@ -56,116 +52,42 @@ const ImagesWithCaptions = () => {
   );
 };
 
-const defaultOrder = [0, 1, 2, 3] as const;
-
-const getVerticalOrder = () => {
-  const [evenNumbers, oddNumbers] = defaultOrder.reduce(
-    ([even, odd]: [number[], number[]], curr) => {
-      if (isEven(curr)) {
-        return [[...even, curr], [...odd]];
-      }
-      return [[...even], [...odd, curr]];
-    },
-    [[], []]
-  );
-  return [...evenNumbers, ...oddNumbers];
-};
-
 const Greeter = ({ content }: GreeterProps) => {
   const { classes, cx } = useStyles();
   const theme = useTheme();
+  const isDownMd = useIsDownMediaQuery("md");
 
-  const isInVerticalOrder = useIsDownMediaQuery("md");
-
-  // default order
-  //    order0 - empty
-  //    order1 - link/button
-  //    order2 - form
-  //    order3 - map and text
-  //    order4 - customers
-  //    order5 - empty
-  // ------------------------------
-  // vertical order
-  //    order0 - empty
-  //    order1 - form
-  //    order2 - customers
-  //    order3 - link/button
-  //    order4 - map and text
-  //    order5 - empty
-  const order = isInVerticalOrder ? getVerticalOrder() : defaultOrder;
-
-  const gridDefinition = [
-    {
-      key: "empty",
-    },
-    {
-      key: "form",
-      children: (
-        <Stack className={classes.wrapper} spacing={SPACING_1}>
-          <div>
-            <Logo width={200} dataTestId="img_logo" />
-          </div>
-          <div>{content}</div>
-        </Stack>
-      ),
-      className: classes.centeredFlexColumnDirection,
-    },
-    {
-      key: "bannerAndText",
-      className: classes.centeredFlexColumnDirection,
-      children: <ImagesWithCaptions />,
-    },
-    {
-      key: "integrations",
-      className: classes.centeredFlexColumnDirection,
-      children: <IntegrationsGallery />,
-    },
-  ];
-
-  const spacing = SPACING_2;
-  const halfSpacing = spacing / 2;
-
-  /**
-   * TODO: Remove custom padding and margin when mui-v5 fixes will released
-   *    https://gitlab.com/hystax/ngui/-/merge_requests/2495
-   *    https://github.com/mui-org/material-ui/issues/29266
-   *    https://github.com/mui-org/material-ui/pull/30333
-   */
   return (
     <>
       <TopAlertWrapper blacklistIds={[ALERT_TYPES.DATA_SOURCES_ARE_PROCESSING, ALERT_TYPES.DATA_SOURCES_PROCEEDED]} />
-      <div
-        style={{
-          padding: theme.spacing(halfSpacing),
-        }}
-      >
+      <Grid container className={classes.root}>
+        {/* LHS — full height, dark panel with 6 feature icons */}
         <Grid
-          sx={{
-            m: -halfSpacing,
-          }}
-          spacing={spacing}
-          container
-          className={classes.root}
+          item
+          md={6}
+          xs={12}
+          className={cx(classes.leftSideGrid, classes.centeredFlexColumnDirection)}
+          sx={{ padding: theme.spacing(SPACING_2), order: isDownMd ? 1 : 0 }}
         >
-          {order.map((gridIndex) => {
-            const { key, children = null, className = "" } = gridDefinition[gridIndex];
-            return (
-              <Grid
-                sx={{
-                  p: spacing,
-                }}
-                key={key}
-                md={6}
-                xs={12}
-                item
-                className={cx(gridIndex % 2 === 0 ? classes.leftSideGrid : classes.rightSideGrid, className)}
-              >
-                {children}
-              </Grid>
-            );
-          })}
+          <ImagesWithCaptions />
         </Grid>
-      </div>
+
+        {/* RHS — full height, light panel with login form */}
+        <Grid
+          item
+          md={6}
+          xs={12}
+          className={cx(classes.rightSideGrid, classes.centeredFlexColumnDirection)}
+          sx={{ padding: theme.spacing(SPACING_2), order: 0 }}
+        >
+          <Stack className={classes.wrapper} spacing={SPACING_1}>
+            <div>
+              <Logo width={200} dataTestId="img_logo" />
+            </div>
+            <div>{content}</div>
+          </Stack>
+        </Grid>
+      </Grid>
     </>
   );
 };

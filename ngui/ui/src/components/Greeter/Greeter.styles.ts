@@ -64,10 +64,10 @@ const useStyles = makeStyles()((theme) => ({
     marginRight: "0.5rem",
   },
   leftSideGrid: {
-    backgroundColor: theme.palette.common.white,
+    backgroundColor: "#1E293B",
   },
   rightSideGrid: {
-    backgroundColor: "#333F53",
+    backgroundColor: theme.palette.common.white,
   },
   ...getFormAndMapWrapperClasses(theme),
 }));
