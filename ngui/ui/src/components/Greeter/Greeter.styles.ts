@@ -38,9 +38,15 @@ const useStyles = makeStyles()((theme) => ({
   },
   imagesWithCaptions: {
     width: "100%",
-    [theme.breakpoints.down("md")]: {
-      justifyContent: "center",
-    },
+    display: "flex",
+    flexDirection: "column",
+    gap: theme.spacing(2),
+  },
+  listRow: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.spacing(2),
   },
   imageWithCaptionWrapper: {
     alignItems: "center",
@@ -49,16 +55,15 @@ const useStyles = makeStyles()((theme) => ({
     width: "100%",
   },
   image: {
-    maxWidth: "160px",
-    width: "70%",
-    marginBottom: theme.spacing(1.5),
-    [theme.breakpoints.down("md")]: {
-      width: "50%",
-    },
+    width: 48,
+    height: 48,
+    flexShrink: 0,
+    objectFit: "contain",
   },
   caption: {
-    textAlign: "center",
-    lineHeight: 1.25,
+    textAlign: "left",
+    lineHeight: 1.4,
+    margin: 0,
   },
   webIconMargin: {
     marginRight: "0.5rem",

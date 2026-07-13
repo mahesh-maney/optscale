@@ -13,8 +13,8 @@ import Logo from "components/Logo";
 import SubTitle from "components/SubTitle";
 import TopAlertWrapper from "components/TopAlertWrapper";
 import { ALERT_TYPES } from "components/TopAlertWrapper/constants";
-import { useIsDownMediaQuery, useIsUpMediaQuery } from "hooks/useMediaQueries";
-import { SPACING_2, SPACING_4, SPACING_1 } from "utils/layouts";
+import { useIsDownMediaQuery } from "hooks/useMediaQueries";
+import { SPACING_2, SPACING_1 } from "utils/layouts";
 import useStyles from "./Greeter.styles";
 
 type GreeterProps = {
@@ -24,10 +24,9 @@ type GreeterProps = {
 const ImagesWithCaptions = () => {
   const intl = useIntl();
   const { classes, cx } = useStyles();
-  const isUpLg = useIsUpMediaQuery("lg");
 
   return (
-    <Grid container spacing={isUpLg ? SPACING_4 : SPACING_2} className={classes.imagesWithCaptions}>
+    <div className={classes.imagesWithCaptions}>
       {[
         { caption: "optscale.welcome.caption1", src: finopsCloudCostOptimization },
         { caption: "optscale.welcome.caption2", src: cloudResourceUsageCostTransparency },
@@ -36,7 +35,7 @@ const ImagesWithCaptions = () => {
         { caption: "optscale.welcome.caption5", src: itEnvironmentManagement },
         { caption: "optscale.welcome.caption6", src: geoNetworkTrafficCostMap },
       ].map(({ caption, src }, index) => (
-        <Grid item lg={4} md={4} sm={6} xs={6} key={caption} className={classes.imageWithCaptionWrapper}>
+        <div key={caption} className={classes.listRow}>
           <img
             src={src}
             alt={intl.formatMessage({ id: caption })}
@@ -46,9 +45,9 @@ const ImagesWithCaptions = () => {
           <SubTitle dataTestId={`img_banner_caption_${index}`} color="white" className={cx(classes.caption)}>
             <FormattedMessage id={caption} />
           </SubTitle>
-        </Grid>
+        </div>
       ))}
-    </Grid>
+    </div>
   );
 };
 
