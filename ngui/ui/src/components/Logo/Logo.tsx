@@ -1,36 +1,7 @@
 import Link from "@mui/material/Link";
-import { useIntl } from "react-intl";
 import { Link as RouterLink } from "react-router-dom";
-import logo from "assets/logo/logo.svg";
-import logoFullDemo from "assets/logo/logo_demo.svg";
-import logoShortDemo from "assets/logo/logo_short_demo.svg";
-import logoShortWhite from "assets/logo/logo_short_white.svg";
-import logoShortWhiteDemo from "assets/logo/logo_short_white_demo.svg";
-import logoFullWhite from "assets/logo/logo_white.svg";
-import logoFullWhiteDemo from "assets/logo/logo_white_demo.svg";
+import nordsternLogo from "assets/logo/nordstern-digital-logo.jpeg";
 import { HOME } from "urls";
-import { LOGO_SIZE } from "utils/constants";
-import { capitalize } from "utils/strings";
-
-const logosMap = {
-  logoFullWhite,
-  logoShortWhite,
-  logoFullDemo,
-  logoShortDemo,
-  logoFullWhiteDemo,
-  logoShortWhiteDemo,
-  logo,
-};
-
-const getLogo = (demo, white, size) => {
-  if (demo) {
-    return logosMap[`logo${capitalize(size)}Demo`];
-  }
-  if (white) {
-    return logosMap[`logo${capitalize(size)}White`];
-  }
-  return logosMap.logo;
-};
 
 type LogoProps = {
   dataTestId?: string;
@@ -44,27 +15,38 @@ type LogoProps = {
 
 const Logo = ({
   dataTestId,
-  demo = false,
   active = false,
-  white = false,
-  width = "auto",
   height = "auto",
-  size = LOGO_SIZE.FULL,
 }: LogoProps) => {
-  const intl = useIntl();
+  const h = typeof height === "number" ? height : 40;
 
   const renderLogo = (
-    <img
-      width={width}
-      height={height}
-      src={getLogo(demo, white, size)}
-      alt={intl.formatMessage({ id: "optscale" })}
+    <span
       data-test-id={dataTestId}
-    />
+      style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}
+    >
+      <img
+        src={nordsternLogo}
+        alt="Nordstern-Digital"
+        style={{ height: h, width: "auto", objectFit: "contain" }}
+      />
+      <span
+        style={{
+          fontFamily: "Inter, sans-serif",
+          fontWeight: 700,
+          fontSize: h * 0.5,
+          color: "#1E40AF",
+          letterSpacing: "-0.3px",
+          whiteSpace: "nowrap",
+        }}
+      >
+        Nordstern-Digital
+      </span>
+    </span>
   );
 
   return active ? (
-    <Link component={RouterLink} to={HOME}>
+    <Link component={RouterLink} to={HOME} sx={{ textDecoration: "none" }}>
       {renderLogo}
     </Link>
   ) : (

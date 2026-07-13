@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Stack } from "@mui/material";
+import { Stack, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { useTheme } from "@mui/material/styles";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -9,7 +9,7 @@ import finopsCloudCostOptimization from "assets/welcome/finops-cloud-cost-optimi
 import finopsReadinessMaturityAssessment from "assets/welcome/finops-readiness-maturity-assessment.svg";
 import geoNetworkTrafficCostMap from "assets/welcome/geo-network-traffic-cost-map.svg";
 import itEnvironmentManagement from "assets/welcome/it-environment-management.svg";
-import Logo from "components/Logo";
+import nordsternLogo from "assets/logo/nordstern-digital-logo.jpeg";
 import SubTitle from "components/SubTitle";
 import TopAlertWrapper from "components/TopAlertWrapper";
 import { ALERT_TYPES } from "components/TopAlertWrapper/constants";
@@ -81,7 +81,24 @@ const Greeter = ({ content }: GreeterProps) => {
         >
           <Stack className={classes.wrapper} spacing={SPACING_1}>
             <div>
-              <Logo width={200} dataTestId="img_logo" />
+              <img
+                src={nordsternLogo}
+                alt="Nordstern-Digital"
+                data-test-id="img_logo"
+                style={{ width: 80, height: 80, objectFit: "contain" }}
+              />
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: 700,
+                  color: "#1E40AF",
+                  letterSpacing: "-0.5px",
+                  fontFamily: "Inter, sans-serif",
+                  mt: 1,
+                }}
+              >
+                Nordstern-Digital
+              </Typography>
             </div>
             <div>{content}</div>
           </Stack>
