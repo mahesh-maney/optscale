@@ -3,25 +3,20 @@ import { Stack } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { useTheme } from "@mui/material/styles";
 import { FormattedMessage, useIntl } from "react-intl";
-import { useNavigate } from "react-router-dom";
 import anomalyDetectionToAvoidBudgetOverruns from "assets/welcome/anomaly-detection-to-avoid-budget-overruns.svg";
 import cloudResourceUsageCostTransparency from "assets/welcome/cloud-resource-usage-cost-transparency.svg";
 import finopsCloudCostOptimization from "assets/welcome/finops-cloud-cost-optimization.svg";
 import finopsReadinessMaturityAssessment from "assets/welcome/finops-readiness-maturity-assessment.svg";
 import geoNetworkTrafficCostMap from "assets/welcome/geo-network-traffic-cost-map.svg";
 import itEnvironmentManagement from "assets/welcome/it-environment-management.svg";
-import Button from "components/Button";
 import IntegrationsGallery from "components/IntegrationsGallery";
 import Logo from "components/Logo";
 import SubTitle from "components/SubTitle";
 import TopAlertWrapper from "components/TopAlertWrapper";
 import { ALERT_TYPES } from "components/TopAlertWrapper/constants";
 import { useIsDownMediaQuery, useIsUpMediaQuery } from "hooks/useMediaQueries";
-import { LIVE_DEMO, OPTSCALE_CAPABILITY_QUERY_PARAMETER_NAME } from "urls";
 import { SPACING_2, SPACING_6, SPACING_1 } from "utils/layouts";
 import { isEven } from "utils/math";
-import { getSearchParams } from "utils/network";
-import { buildQueryParameters } from "utils/strings";
 import useStyles from "./Greeter.styles";
 
 type GreeterProps = {
@@ -61,32 +56,7 @@ const ImagesWithCaptions = () => {
   );
 };
 
-const LiveDemoButton = () => {
-  const navigate = useNavigate();
-
-  const onClick = () => {
-    const { [OPTSCALE_CAPABILITY_QUERY_PARAMETER_NAME]: capability } = getSearchParams();
-
-    const url = buildQueryParameters(LIVE_DEMO, [
-      capability ? `${OPTSCALE_CAPABILITY_QUERY_PARAMETER_NAME}=${capability}` : "",
-    ]);
-
-    navigate(url);
-  };
-
-  return (
-    <Button
-      dataTestId="btn_live_demo"
-      color="lightYellow"
-      variant="contained"
-      messageId="liveDemo"
-      size="large"
-      onClick={onClick}
-    />
-  );
-};
-
-const defaultOrder = [0, 1, 2, 3, 4] as const;
+const defaultOrder = [0, 1, 2, 3] as const;
 
 const getVerticalOrder = () => {
   const [evenNumbers, oddNumbers] = defaultOrder.reduce(
@@ -127,14 +97,6 @@ const Greeter = ({ content }: GreeterProps) => {
   const gridDefinition = [
     {
       key: "empty",
-    },
-    {
-      key: "link",
-      children: (
-        <div className={classes.linkWrapper}>
-          <LiveDemoButton />
-        </div>
-      ),
     },
     {
       key: "form",
