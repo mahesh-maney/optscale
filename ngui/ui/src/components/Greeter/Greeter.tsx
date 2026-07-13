@@ -86,7 +86,7 @@ const LiveDemoButton = () => {
   );
 };
 
-const defaultOrder = [0, 1, 2, 3, 4, 5] as const;
+const defaultOrder = [0, 1, 2, 3, 4] as const;
 
 const getVerticalOrder = () => {
   const [evenNumbers, oddNumbers] = defaultOrder.reduce(
